@@ -8,14 +8,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
 
-:root {
-  --black:#080a08; --black-2:#0d100d; --black-3:#111411; --black-4:#161916;
-  --phos:#00ff41; --phos-2:#00cc33; --phos-3:#009922;
-  --phos-dim:rgba(0,255,65,.12); --phos-glo:rgba(0,255,65,.06);
-  --amber:#ff8c00; --red:#ff2020; --scanline:rgba(0,255,65,.03);
-  --accent:#00ff41; --danger:#ff2020; --gold:#ff8c00; --blue:#4d9fff;
-  --bg:#080a08; --border:rgba(0,255,65,.18);
-  --topbar-h:0px; --tipbar-h:0px; --sidebar-w:0px;
+:root{
+  --black:#080a08;--black-2:#0d100d;--black-3:#111411;--black-4:#161916;
+  --phos:#00ff41;--phos-2:#00cc33;--phos-3:#009922;
+  --phos-dim:rgba(0,255,65,.12);--phos-glo:rgba(0,255,65,.06);
+  --amber:#ff8c00;--red:#ff2020;--scanline:rgba(0,255,65,.03);
+  /* index-2 token overrides */
+  --accent:#00ff41;--danger:#ff2020;--gold:#ff8c00;--blue:#4d9fff;
+  --bg:#080a08;--border:rgba(0,255,65,.18);
+  --topbar-h:42px;--tipbar-h:0px;--sidebar-w:0px;
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -25,10 +26,9 @@ body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
 @keyframes scanPan{100%{background-position:0 100vh;}}
 body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 85% 85% at 50% 50%,transparent 40%,rgba(0,0,0,.7) 100%);}
 ::selection{background:rgba(0,255,65,.25);color:var(--phos);}
-::-webkit-scrollbar{width:3px;}
-::-webkit-scrollbar-track{background:var(--black);}
-::-webkit-scrollbar-thumb{background:var(--phos-3);}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--black);}::-webkit-scrollbar-thumb{background:var(--phos-3);}
 
+/* BOOT */
 #bootScreen{position:fixed;inset:0;z-index:9000;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;animation:bootFade .5s 2.8s ease forwards;}
 @keyframes bootFade{to{opacity:0;pointer-events:none;visibility:hidden;}}
 .boot-line{font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--phos);opacity:0;animation:bootLine .1s forwards;letter-spacing:.08em;}
@@ -38,32 +38,41 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
 .boot-bar-fill{height:100%;width:0;background:var(--phos);box-shadow:0 0 12px var(--phos);animation:bootBarFill 1s 1.6s ease forwards;}
 @keyframes bootBarFill{to{width:100%;}}
 
+/* FRAME */
 #commandFrame{position:relative;z-index:1;min-height:100vh;border:1px solid rgba(0,255,65,.15);opacity:0;animation:frameFadeIn .6s 2.9s ease forwards;}
 @keyframes frameFadeIn{to{opacity:1;}}
 
-#iccStatusBar{position:sticky;top:0;z-index:200;display:flex;align-items:center;height:42px;padding:0 20px;background:var(--black);border-bottom:1px solid rgba(0,255,65,.18);overflow:hidden;}
+/* STATUS BAR */
+#iccStatusBar{position:sticky;top:0;z-index:200;display:flex;align-items:center;height:42px;padding:0 20px;background:var(--black);border-bottom:1px solid rgba(0,255,65,.18);overflow:hidden;gap:0;}
 #iccStatusBar::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--phos),transparent);opacity:.3;}
-.icc-logo{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:900;letter-spacing:.25em;color:var(--phos);flex-shrink:0;padding-right:20px;border-right:1px solid rgba(0,255,65,.15);margin-right:16px;cursor:pointer;}
+.icc-logo{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:900;letter-spacing:.25em;color:var(--phos);flex-shrink:0;padding-right:20px;border-right:1px solid rgba(0,255,65,.15);margin-right:16px;cursor:pointer;white-space:nowrap;}
 .icc-logo span{color:var(--amber);}
-.icc-markets{flex:1;display:flex;align-items:center;overflow:hidden;}
-.icc-mkt{display:flex;align-items:center;gap:5px;padding:0 12px;border-right:1px solid rgba(0,255,65,.08);font-size:11px;white-space:nowrap;}
-.icc-mkt .sym{color:var(--phos-3);letter-spacing:.06em;}
+.icc-markets{flex:1;display:flex;align-items:center;overflow:hidden;min-width:0;}
+.icc-mkt{display:flex;align-items:center;gap:5px;padding:0 11px;border-right:1px solid rgba(0,255,65,.08);font-size:11px;white-space:nowrap;flex-shrink:0;}
+.icc-mkt .sym{color:var(--phos-3);letter-spacing:.05em;}
 .icc-mkt .val{color:var(--phos);font-weight:600;}
 .icc-mkt .up{color:var(--phos);}
 .icc-mkt .dn{color:var(--red);}
-.icc-right{display:flex;align-items:center;gap:10px;flex-shrink:0;padding-left:16px;border-left:1px solid rgba(0,255,65,.15);margin-left:12px;}
-.icc-clock{font-family:'Orbitron',monospace;font-size:13px;color:var(--phos);letter-spacing:.12em;}
-.icc-sess{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--phos-3);display:flex;align-items:center;gap:5px;}
-.live-dot{width:5px;height:5px;border-radius:50%;background:var(--phos);box-shadow:0 0 8px var(--phos);animation:liveBlink 1.2s ease-in-out infinite;}
+.icc-right{display:flex;align-items:center;gap:8px;flex-shrink:0;padding-left:14px;border-left:1px solid rgba(0,255,65,.15);margin-left:10px;}
+.icc-clock{font-family:'Orbitron',monospace;font-size:12px;color:var(--phos);letter-spacing:.1em;white-space:nowrap;}
+.icc-sess{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--phos-3);display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--phos);box-shadow:0 0 8px var(--phos);animation:liveBlink 1.2s ease-in-out infinite;flex-shrink:0;}
 @keyframes liveBlink{50%{opacity:.2;}}
+/* Audio reader button in status bar */
+#iccAudioBtn{background:transparent;border:1px solid rgba(0,255,65,.25);color:var(--phos-3);font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.08em;padding:4px 10px;cursor:pointer;transition:all .18s;white-space:nowrap;flex-shrink:0;}
+#iccAudioBtn:hover{border-color:var(--phos);color:var(--phos);}
 
+/* LAYOUT */
 #iccLayout{display:grid;grid-template-columns:370px 1fr;height:calc(100vh - 42px);}
 
+/* LEFT */
 #iccTactical{border-right:1px solid rgba(0,255,65,.15);display:flex;flex-direction:column;background:var(--black-2);position:sticky;top:42px;height:calc(100vh - 42px);overflow:hidden;}
 .tac-header{padding:12px 16px 10px;border-bottom:1px solid rgba(0,255,65,.1);display:flex;align-items:center;justify-content:space-between;}
 .tac-title{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--phos-3);}
-.tac-coords{font-size:10px;letter-spacing:.08em;color:rgba(0,255,65,.3);}
+.tac-coords{font-size:10px;letter-spacing:.08em;color:rgba(0,255,65,.3);animation:coordFlicker 5s ease infinite;}
+@keyframes coordFlicker{0%,90%,100%{opacity:1;}95%{opacity:.3;}}
 
+/* RADAR */
 #iccRadarWrap{flex:1;display:flex;align-items:center;justify-content:center;padding:14px;}
 #iccRadar{position:relative;width:290px;height:290px;flex-shrink:0;}
 .r-outer{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(0,255,65,.2);box-shadow:inset 0 0 50px rgba(0,255,65,.03),0 0 30px rgba(0,255,65,.05);}
@@ -87,6 +96,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
 .m-label{position:absolute;top:15px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:var(--phos-2);pointer-events:none;opacity:0;transition:opacity .2s;}
 .m-dot:hover .m-label,.m-dot.active .m-label{opacity:1;}
 
+/* INTEL STRIP */
 #iccIntel{border-top:1px solid rgba(0,255,65,.1);padding:10px 16px;display:grid;grid-template-columns:1fr 1fr 1fr;}
 .i-cell{padding:5px 8px;border-right:1px solid rgba(0,255,65,.08);}
 .i-cell:last-child{border-right:none;}
@@ -95,13 +105,17 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
 .i-val.amber{color:var(--amber);}
 .i-lbl{font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--phos-3);margin-top:2px;}
 
+/* SESSION */
 #iccSession{border-top:1px solid rgba(0,255,65,.1);padding:9px 16px;display:flex;align-items:center;justify-content:space-between;}
-.s-name{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.12em;color:var(--phos);}
+.s-name{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.12em;color:var(--phos);white-space:nowrap;}
 .s-bar-wrap{flex:1;height:2px;background:var(--black-4);margin:0 10px;overflow:hidden;}
 .s-bar-fill{height:100%;background:var(--phos);box-shadow:0 0 8px var(--phos);transition:width 1s linear;}
-.s-time{font-size:11px;color:var(--phos-3);letter-spacing:.08em;}
+.s-time{font-size:11px;color:var(--phos-3);letter-spacing:.08em;white-space:nowrap;}
 
+/* RIGHT BRIEFING */
 #iccBriefing{background:var(--black);position:relative;height:calc(100vh - 42px);display:flex;flex-direction:column;}
+
+/* WIPE */
 #iccWipe{position:absolute;inset:0;z-index:50;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;opacity:0;transition:opacity .15s;}
 #iccWipe.on{opacity:1;pointer-events:all;}
 .wipe-stamp{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;letter-spacing:.3em;color:var(--red);border:3px solid var(--red);padding:8px 18px;transform:rotate(-3deg);text-shadow:0 0 20px var(--red);animation:stampIn .5s ease;}
@@ -110,10 +124,16 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
 .wipe-prog{width:260px;height:2px;background:var(--black-4);margin-top:12px;overflow:hidden;}
 .wipe-fill{height:100%;width:0;background:var(--red);box-shadow:0 0 8px var(--red);transition:width .7s ease;}
 .wipe-fill.go{width:100%;}
+
+/* BRIEF BAR */
 #iccBriefBar{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid rgba(0,255,65,.1);background:var(--black-2);flex-shrink:0;}
 .brief-classif{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,140,0,.3);padding:2px 8px;text-shadow:0 0 8px rgba(255,140,0,.4);}
 .brief-ref{font-size:10px;letter-spacing:.12em;color:rgba(0,255,65,.3);}
-#iccModules{flex:1;overflow-y:auto;position:relative;}
+
+/* MODULES */
+#iccModules{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;}
+
+/* NAV BAR */
 #iccNavBar{display:flex;align-items:center;justify-content:space-between;padding:9px 20px;gap:12px;border-top:1px solid rgba(0,255,65,.18);background:var(--black-2);flex-shrink:0;}
 .inav-tip{font-size:11px;color:var(--phos-3);letter-spacing:.05em;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
 .inav-btn{font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:7px 14px;border:1px solid rgba(0,255,65,.3);background:transparent;color:var(--phos);cursor:pointer;transition:all .18s;}
@@ -122,39 +142,101 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
 .inav-btn:disabled{opacity:.3;cursor:not-allowed;}
 
 /* HIDE INDEX-2 CHROME */
-#topbar,#sidebar,#side-overlay,#menuBtn,#tipbar,#scrollTopBtn,.atm,.grid-bg,.noise{display:none!important;}
+#topbar,#sidebar,#side-overlay,#menuBtn,#tipbar,#scrollTopBtn,
+.atm,.grid-bg,.noise{display:none!important;}
+
+/* main-area: static flow */
 #main-area{position:static!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;overflow:visible!important;height:auto!important;background:transparent!important;}
+
+/* Module sections */
 .module-section{background:var(--black)!important;}
+
+/* ── TRADING LAB height fix ──
+   Original #main-area was position:fixed with explicit top/bottom so height:100%
+   children worked. Now it's static/auto, so we give module-4 an explicit height
+   that recreates the same sized ancestor the flex chain needs. */
+#module-4{
+  padding:0!important;
+  /* 42px statusbar + 41px briefbar + 41px navBar = 124px chrome */
+  height:calc(100vh - 124px)!important;
+  min-height:500px!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+  background:var(--black)!important;
+}
+#lab-inner{
+  flex:1!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  background:var(--black)!important;
+}
+#labContent{
+  flex:1!important;
+  display:flex!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  background:var(--black)!important;
+}
+#lab-chart{
+  flex:1!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  background:var(--black)!important;
+}
+#lab-side{
+  background:var(--black-2)!important;
+  border-color:rgba(0,255,65,.15)!important;
+  max-height:none!important;
+}
+
+/* Buttons */
 .btn-a{background:var(--phos)!important;color:var(--black)!important;border:none!important;font-family:'Orbitron',sans-serif!important;text-shadow:none!important;}
 .btn-g{background:transparent!important;border:1px solid rgba(0,255,65,.3)!important;color:var(--phos)!important;cursor:pointer;}
 .btn-g:hover{background:rgba(0,255,65,.1)!important;}
+
+/* Cards */
 .card{background:rgba(0,255,65,.03)!important;border:1px solid rgba(0,255,65,.12)!important;}
 .card:hover{border-color:rgba(0,255,65,.22)!important;}
 .card-accent{background:rgba(0,255,65,.05)!important;border:1px solid rgba(0,255,65,.18)!important;}
 .card-danger{background:rgba(255,32,32,.04)!important;border:1px solid rgba(255,32,32,.15)!important;}
 .card-gold{background:rgba(255,140,0,.04)!important;border:1px solid rgba(255,140,0,.15)!important;}
+.card-blue{background:rgba(77,159,255,.04)!important;border:1px solid rgba(77,159,255,.15)!important;}
+
+/* Inputs */
 input,textarea,select{background:var(--black-2)!important;border:1px solid rgba(0,255,65,.2)!important;color:var(--phos)!important;}
 input:focus,textarea:focus,select:focus{border-color:var(--phos)!important;box-shadow:0 0 10px rgba(0,255,65,.15)!important;outline:none!important;}
+
+/* XP */
 #xpFill{background:var(--phos)!important;box-shadow:0 0 8px var(--phos)!important;}
-.nav-item.active{background:rgba(0,255,65,.08)!important;border-left-color:var(--phos)!important;}
+
+/* Notes */
 #notesDrawer{background:var(--black-2)!important;border:1px solid rgba(0,255,65,.2)!important;}
 .notes-header{background:var(--black)!important;border-bottom:1px solid rgba(0,255,65,.1)!important;}
 #cheatPanel{background:var(--black-2)!important;border-left:1px solid rgba(0,255,65,.2)!important;}
 .cheat-tab-bar{background:var(--black)!important;border-bottom:1px solid rgba(0,255,65,.1)!important;}
 .cheat-tab.active{color:var(--phos)!important;border-bottom-color:var(--phos)!important;}
 .cheat-h{color:var(--amber)!important;}
+
+/* Command palette */
 #cmdPalette{background:rgba(0,0,0,.92)!important;}
 #cmdBox{background:var(--black-2)!important;border:1px solid rgba(0,255,65,.3)!important;box-shadow:0 0 40px rgba(0,255,65,.1)!important;}
 #cmdInput{background:transparent!important;color:var(--phos)!important;}
-#module-4{padding:0!important;height:auto!important;min-height:520px;}
-#lab-inner{display:flex;flex-direction:column;min-height:520px;}
-#labContent{flex:1;}
 
+/* Audio panel override (fixed position already set) */
+#audioPanel{background:rgba(8,10,8,.98)!important;border:1px solid rgba(0,255,65,.2)!important;}
+
+/* Nav items (if sidebar is ever shown) */
+.nav-item.active{background:rgba(0,255,65,.08)!important;border-left-color:var(--phos)!important;}
+
+/* Responsive */
 @media(max-width:900px){
   #iccLayout{grid-template-columns:1fr;}
   #iccTactical{position:relative;top:0;height:auto;min-height:340px;}
   #iccBriefing{height:auto;}
   #iccRadar{width:230px!important;height:230px!important;}
+  .icc-mkt:nth-child(n+4){display:none;}
 }
 
 /* ═══ INDEX-2 SYSTEM CSS ═══ */
@@ -993,9 +1075,16 @@ body::after{
 #scrollTopBtn svg{transition:transform .2s;}
 @media(min-width:1024px){#scrollTopBtn{right:28px;}}
 
+/* ═══ EXTRA ANIMATIONS ═══ */
+@keyframes tbPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
 </style>
 </head>
 <body>
+
+<div id="iccBadge" style="display:none">ICC · VAULT · PROTECTED</div>
+<div id="clockEl" style="display:none;"></div>
+
+<!-- BOOT -->
 <div id="bootScreen">
   <div class="boot-line">INITIATING ICC VAULT COMMAND TERMINAL v3.7</div>
   <div class="boot-line">LOADING TACTICAL DATABASE...</div>
@@ -1009,7 +1098,10 @@ body::after{
   <div class="boot-line">ELITE FOREX COMMAND SYSTEM</div>
   <div class="boot-bar-wrap"><div class="boot-bar-fill"></div></div>
 </div>
+
 <div id="commandFrame">
+
+  <!-- STATUS BAR -->
   <div id="iccStatusBar">
     <div class="icc-logo" onclick="if(typeof nav==='function')nav(8)">ICC<span>·</span>VAULT</div>
     <div class="icc-markets">
@@ -1018,14 +1110,18 @@ body::after{
       <div class="icc-mkt"><span class="sym">GBP/USD</span><span class="val">1.2641</span><span class="dn">▼-0.23%</span></div>
       <div class="icc-mkt"><span class="sym">USD/JPY</span><span class="val">149.32</span><span class="dn">▼-0.34%</span></div>
       <div class="icc-mkt"><span class="sym">OIL</span><span class="val">82.15</span><span class="up">▲+1.05%</span></div>
-      <div class="icc-mkt"><span class="sym">BTC/USD</span><span class="val">67,240</span><span class="up">▲+2.31%</span></div>
+      <div class="icc-mkt"><span class="sym">BTC</span><span class="val">67,240</span><span class="up">▲+2.31%</span></div>
     </div>
     <div class="icc-right">
+      <button id="iccAudioBtn" onclick="openAudioPanel()" title="AI Reader">🎧 READER</button>
       <div class="icc-clock" id="iccClock">00:00:00 UTC</div>
       <div class="icc-sess"><div class="live-dot"></div><span id="iccSessLabel">LONDON</span></div>
     </div>
   </div>
+
   <div id="iccLayout">
+
+    <!-- LEFT: TACTICAL MAP -->
     <div id="iccTactical">
       <div class="tac-header">
         <div class="tac-title">Tactical Overview</div>
@@ -1053,6 +1149,8 @@ body::after{
         <div class="s-time" id="iccSessTime">09:30 UTC</div>
       </div>
     </div>
+
+    <!-- RIGHT: BRIEFING -->
     <div id="iccBriefing">
       <div id="iccWipe">
         <div class="wipe-stamp">CLASSIFIED</div>
@@ -1514,7 +1612,7 @@ body::after{
     </div>
 
     <!-- Canvas -->
-    <canvas id="waveCanvas" height="160" style="background:#07080f;border:1px solid var(--border);cursor:crosshair;width:100%;border-radius:10px;margin:10px 0;display:block;"></canvas>
+    <canvas id="waveCanvas" height="160" style="background:#080a08;border:1px solid rgba(0,255,65,.25);cursor:crosshair;width:100%;border-radius:10px;margin:10px 0;display:block;"></canvas>
 
     <!-- Analysis panel -->
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
@@ -2930,10 +3028,39 @@ body::after{
         <button class="inav-btn primary" id="iccNextBtn" onclick="window.ICC_RADAR&&ICC_RADAR.next()">NEXT ▶</button>
       </div>
     </div>
+
   </div>
 </div>
 
-<!-- INDEX-2 OVERLAYS (script-tag-stripped) -->
+<!-- AUDIO PANEL (extracted from topbar) -->
+<div id="audioPanel" style="display:none;position:fixed;top:42px;right:0;width:min(320px,95vw);z-index:60;background:rgba(7,8,15,.98);border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);backdrop-filter:blur(24px);">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--blue);font-weight:700;">🔊 AI READER</div>
+    <button onclick="closeAudioPanel()" style="background:none;border:none;color:#4a5070;cursor:pointer;font-size:16px;line-height:1;">✕</button>
+  </div>
+  <div id="audioReadingSection" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);margin-bottom:10px;min-height:14px;"></div>
+  <div style="margin-bottom:12px;">
+    <label style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a5070;display:block;margin-bottom:6px;">VOICE</label>
+    <select id="voiceSelect" onchange="updateVoice()" style="width:100%;background:#0d0f1a;border:1px solid var(--border);color:#e8eaf2;border-radius:8px;padding:8px 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;cursor:pointer;">
+      <option value="">Loading voices...</option>
+    </select>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+    <div>
+      <label style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a5070;display:block;margin-bottom:4px;">SPEED</label>
+      <input type="range" id="voiceRate" min="0.5" max="2" step="0.1" value="0.95" oninput="updateRateLabel()" style="width:100%;accent-color:var(--blue);">
+      <div id="rateLabel" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a5070;text-align:center;margin-top:2px;">0.95×</div>
+    </div>
+    <div>
+      <label style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a5070;display:block;margin-bottom:4px;">PITCH</label>
+      <input type="range" id="voicePitch" min="0.5" max="2" step="0.1" value="1.0" oninput="updatePitchLabel()" style="width:100%;accent-color:var(--blue);">
+      <div id="pitchLabel" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a5070;text-align:center;margin-top:2px;">1.0</div>
+    </div>
+  </div>
+  <button id="audioPlayBtn" onclick="toggleAudio()" style="width:100%;padding:11px;border-radius:10px;border:none;background:var(--blue);color:#07080f;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;">▶ Read This Section</button>
+</div>
+
+<!-- INDEX-2 OVERLAYS -->
 <div id="cmdPalette" onclick="closePalette(event)">
   <div id="cmdBox">
     <input id="cmdInput" placeholder="Search modules, terms..." oninput="filterCmd(this.value)" onkeydown="cmdKey(event)" autocomplete="off" spellcheck="false">
@@ -3267,7 +3394,7 @@ function nav(i){
   updateProgress();
   closeSidebar();
   if(i===4)setTimeout(loadChart,350);else{chartLoaded=false;}
-  if(i===1)requestAnimationFrame(()=>requestAnimationFrame(()=>initWaveCanvas()));
+  if(i===1){let _wA=0;function _tryW(){const _cv=document.getElementById('waveCanvas');if(_cv&&_cv.getBoundingClientRect().width>10){initWaveCanvas();}else if(_wA++<30){setTimeout(_tryW,80);}}requestAnimationFrame(_tryW);}
   if(i===6)buildGlossary();
   if(i===7)loadQuizIntro();
   if(i===8)t101UpdateSessions();
@@ -3486,13 +3613,13 @@ function redrawWave(){
   ctx.clearRect(0,0,cv.width,cv.height);
 
   // Grid
-  ctx.strokeStyle='rgba(26,31,53,.6)';ctx.lineWidth=1;
+  ctx.strokeStyle='rgba(0,255,65,.08)';ctx.lineWidth=1;
   for(let x=0;x<=cv.width;x+=40*dpr){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cv.height);ctx.stroke();}
   for(let y=0;y<=cv.height;y+=25*dpr){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke();}
 
   // Empty state hint
   if(wavePoints.length===0){
-    ctx.fillStyle='rgba(74,80,112,.45)';
+    ctx.fillStyle='rgba(0,255,65,.4)';
     ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
     ctx.textAlign='center';
     ctx.fillText('Tap to place price points — labels appear automatically',cv.width/2,cv.height/2);
@@ -6053,180 +6180,164 @@ function renderEquity(){
 
 </script>
 <script>
-(function() {
-  'use strict';
-  var ICC_RADAR = {
-    missions: [
-      { id:8,  label:'TRADING 101',   angle: 20,  r: 0.28 },
-      { id:0,  label:'BULLS/BEARS',   angle:340,  r: 0.40 },
-      { id:1,  label:'WAVES',         angle: 75,  r: 0.44 },
-      { id:2,  label:'ICC FRAMEWORK', angle:150,  r: 0.37 },
-      { id:3,  label:'GOLDEN RULES',  angle:220,  r: 0.47 },
-      { id:4,  label:'TRADING LAB',   angle: 50,  r: 0.61 },
-      { id:5,  label:'CALCULATOR',    angle:280,  r: 0.33 },
-      { id:6,  label:'GLOSSARY',      angle:110,  r: 0.54 },
-      { id:7,  label:'QUIZ ARENA',    angle:200,  r: 0.60 },
-      { id:9,  label:'JOURNAL',       angle:310,  r: 0.57 },
-      { id:10, label:'SCANNER',       angle:165,  r: 0.70 },
-      { id:11, label:'EQUITY CURVE',  angle:250,  r: 0.72 },
-    ],
-    order: [8,0,1,2,3,4,5,6,7,9,10,11],
-    names: { 0:'BULLS & BEARS',1:'WAVES',2:'ICC FRAMEWORK',3:'GOLDEN RULES',4:'TRADING LAB',5:'CALCULATOR',6:'GLOSSARY',7:'QUIZ ARENA',8:'TRADING 101',9:'JOURNAL',10:'SCANNER',11:'EQUITY CURVE' },
-    classif: { 0:'⚠ MISSION BRIEF · MARKET STRUCTURE',1:'⚠ MISSION BRIEF · WAVE ANALYSIS',2:'⚠ MISSION BRIEF · ICC FRAMEWORK',3:'⚠ MISSION BRIEF · GOLDEN RULES',4:'⚡ LIVE DATA · TRADING LAB',5:'⚠ MISSION BRIEF · CALCULATOR',6:'⚠ MISSION BRIEF · GLOSSARY',7:'🎯 CHALLENGE · QUIZ ARENA',8:'📡 INTEL · TRADING 101',9:'📋 LOG · TRADE JOURNAL',10:'🤖 AI SCAN · SETUP SCANNER',11:'📈 ANALYTICS · EQUITY CURVE' },
-    currentId: 8,
-    built: false,
+(function(){
+'use strict';
+var ICC={
+  missions:[
+    {id:8,label:'TRADING 101',angle:20,r:.28},
+    {id:0,label:'BULLS/BEARS',angle:340,r:.40},
+    {id:1,label:'WAVES',angle:75,r:.44},
+    {id:2,label:'ICC FRAMEWORK',angle:150,r:.37},
+    {id:3,label:'GOLDEN RULES',angle:220,r:.47},
+    {id:4,label:'TRADING LAB',angle:50,r:.61},
+    {id:5,label:'CALCULATOR',angle:280,r:.33},
+    {id:6,label:'GLOSSARY',angle:110,r:.54},
+    {id:7,label:'QUIZ ARENA',angle:200,r:.60},
+    {id:9,label:'JOURNAL',angle:310,r:.57},
+    {id:10,label:'SCANNER',angle:165,r:.70},
+    {id:11,label:'EQUITY CURVE',angle:250,r:.72},
+  ],
+  order:[8,0,1,2,3,4,5,6,7,9,10,11],
+  names:{0:'BULLS & BEARS',1:'WAVES',2:'ICC FRAMEWORK',3:'GOLDEN RULES',4:'TRADING LAB',5:'CALCULATOR',6:'GLOSSARY',7:'QUIZ ARENA',8:'TRADING 101',9:'JOURNAL',10:'SCANNER',11:'EQUITY CURVE'},
+  classif:{0:'⚠ MISSION BRIEF · MARKET STRUCTURE',1:'⚠ MISSION BRIEF · WAVE ANALYSIS',2:'⚠ MISSION BRIEF · ICC FRAMEWORK',3:'⚠ MISSION BRIEF · GOLDEN RULES',4:'⚡ LIVE DATA · TRADING LAB',5:'⚠ MISSION BRIEF · CALCULATOR',6:'⚠ MISSION BRIEF · GLOSSARY',7:'🎯 CHALLENGE · QUIZ ARENA',8:'📡 INTEL · TRADING 101',9:'📋 LOG · TRADE JOURNAL',10:'🤖 AI SCAN · SETUP SCANNER',11:'📈 ANALYTICS · EQUITY CURVE'},
+  cur:8,built:false,
 
-    build: function() {
-      var container = document.getElementById('iccRadar');
-      if (!container || this.built) return;
-      var size = container.offsetWidth;
-      if (size < 20) return;
-      this.built = true;
-      var cx = size/2, cy = size/2, maxR = size/2 - 16;
-      var self = this;
-      this.missions.forEach(function(m) {
-        var rad = (m.angle - 90) * Math.PI / 180;
-        var x = cx + maxR * m.r * Math.cos(rad);
-        var y = cy + maxR * m.r * Math.sin(rad);
-        var dot = document.createElement('div');
-        dot.className = 'm-dot' + (m.id === 8 ? ' active' : '');
-        dot.style.cssText = 'left:' + x + 'px;top:' + y + 'px;';
-        dot.dataset.mid = m.id;
-        dot.innerHTML = '<div class="m-ping"></div><div class="m-ping2"></div><div class="m-core"></div><div class="m-label">' + m.label + '</div>';
-        dot.addEventListener('click', (function(id) { return function() { self.navTo(id); }; })(m.id));
-        container.appendChild(dot);
-      });
-    },
+  build:function(){
+    var c=document.getElementById('iccRadar');
+    if(!c||this.built)return;
+    var sz=c.offsetWidth;if(sz<20)return;
+    this.built=true;
+    var cx=sz/2,cy=sz/2,maxR=sz/2-16,self=this;
+    this.missions.forEach(function(m){
+      var rad=(m.angle-90)*Math.PI/180;
+      var x=cx+maxR*m.r*Math.cos(rad);
+      var y=cy+maxR*m.r*Math.sin(rad);
+      var dot=document.createElement('div');
+      dot.className='m-dot'+(m.id===8?' active':'');
+      dot.style.cssText='left:'+x+'px;top:'+y+'px;';
+      dot.dataset.mid=m.id;
+      dot.innerHTML='<div class="m-ping"></div><div class="m-ping2"></div><div class="m-core"></div><div class="m-label">'+m.label+'</div>';
+      dot.addEventListener('click',(function(id){return function(){self.navTo(id);};})(m.id));
+      c.appendChild(dot);
+    });
+  },
 
-    navTo: function(id) {
-      var self = this;
-      this.wipe(function() {
-        if (typeof nav === 'function') nav(id);
-        self.setActive(id);
-      });
-    },
+  navTo:function(id){
+    var self=this;
+    this.wipe(function(){
+      if(typeof nav==='function')nav(id);
+      self.setActive(id);
+    });
+  },
 
-    setActive: function(id) {
-      this.currentId = id;
-      document.querySelectorAll('.m-dot').forEach(function(d) {
-        d.classList.toggle('active', parseInt(d.dataset.mid) === id);
-      });
-      var cl = document.getElementById('iccBriefClassif');
-      var rf = document.getElementById('iccBriefRef');
-      var mn = document.getElementById('iccModName');
-      if (cl) cl.textContent = this.classif[id] || '⚠ CLASSIFIED';
-      if (rf) rf.textContent = 'BRIEF-' + String(id).padStart(2,'0') + ' · REF: ICC-' + id + '-2026';
-      if (mn) mn.textContent = this.names[id] || 'MODULE';
-      var bp = document.getElementById('iccModules');
-      if (bp) bp.scrollTo({top:0, behavior:'smooth'});
-      this.updateNavBtns();
-    },
+  setActive:function(id){
+    this.cur=id;
+    document.querySelectorAll('.m-dot').forEach(function(d){d.classList.toggle('active',parseInt(d.dataset.mid)===id);});
+    var cl=document.getElementById('iccBriefClassif');
+    var rf=document.getElementById('iccBriefRef');
+    var mn=document.getElementById('iccModName');
+    if(cl)cl.textContent=this.classif[id]||'⚠ CLASSIFIED';
+    if(rf)rf.textContent='BRIEF-'+String(id).padStart(2,'0')+' \u00b7 REF: ICC-'+id+'-2026';
+    if(mn)mn.textContent=this.names[id]||'MODULE';
+    var bp=document.getElementById('iccModules');
+    if(bp)bp.scrollTo({top:0,behavior:'smooth'});
+    this.updateBtns();
+  },
 
-    updateNavBtns: function() {
-      var idx = this.order.indexOf(this.currentId);
-      var prev = document.getElementById('iccPrevBtn');
-      var next = document.getElementById('iccNextBtn');
-      if (prev) prev.disabled = idx <= 0;
-      if (next) next.disabled = idx >= this.order.length - 1;
-    },
+  updateBtns:function(){
+    var idx=this.order.indexOf(this.cur);
+    var p=document.getElementById('iccPrevBtn');var n=document.getElementById('iccNextBtn');
+    if(p)p.disabled=idx<=0;
+    if(n)n.disabled=idx>=this.order.length-1;
+  },
 
-    prev: function() {
-      var idx = this.order.indexOf(this.currentId);
-      if (idx > 0) this.navTo(this.order[idx - 1]);
-    },
+  prev:function(){var idx=this.order.indexOf(this.cur);if(idx>0)this.navTo(this.order[idx-1]);},
+  next:function(){var idx=this.order.indexOf(this.cur);if(idx<this.order.length-1)this.navTo(this.order[idx+1]);},
 
-    next: function() {
-      var idx = this.order.indexOf(this.currentId);
-      if (idx < this.order.length - 1) this.navTo(this.order[idx + 1]);
-    },
-
-    wipe: function(cb) {
-      var w = document.getElementById('iccWipe');
-      var f = document.getElementById('iccWipeFill');
-      if (!w) { if(cb) cb(); return; }
-      w.classList.add('on');
-      if (f) { f.classList.remove('go'); void f.offsetWidth; setTimeout(function(){f.classList.add('go');},40); }
-      setTimeout(function(){ if(cb) cb(); }, 750);
-      setTimeout(function(){ w.classList.remove('on'); if(f)f.classList.remove('go'); }, 950);
-    }
-  };
-
-  function iccTick() {
-    var now = new Date();
-    var t = [now.getUTCHours(),now.getUTCMinutes(),now.getUTCSeconds()].map(function(n){return String(n).padStart(2,'0');}).join(':');
-    var el = document.getElementById('iccClock');
-    if (el) el.textContent = t + ' UTC';
+  wipe:function(cb){
+    var w=document.getElementById('iccWipe');var f=document.getElementById('iccWipeFill');
+    if(!w){if(cb)cb();return;}
+    w.classList.add('on');
+    if(f){f.classList.remove('go');void f.offsetWidth;setTimeout(function(){f.classList.add('go');},40);}
+    setTimeout(function(){if(cb)cb();},750);
+    setTimeout(function(){w.classList.remove('on');if(f)f.classList.remove('go');},950);
   }
-  iccTick(); setInterval(iccTick, 1000);
+};
 
-  function iccSession() {
-    var now = new Date();
-    var h = now.getUTCHours(), m = now.getUTCMinutes();
-    var sessions = [{name:'SYDNEY',start:22,end:7},{name:'TOKYO',start:0,end:9},{name:'LONDON',start:8,end:16},{name:'NEW YORK',start:13,end:22}];
-    var cur = sessions[2];
-    for (var i=0; i<sessions.length; i++) {
-      var s = sessions[i];
-      if (s.start < s.end) { if(h>=s.start && h<s.end){cur=s;break;} }
-      else { if(h>=s.start || h<s.end){cur=s;break;} }
-    }
-    var durH = cur.end > cur.start ? cur.end - cur.start : (24 - cur.start + cur.end);
-    var elapsed = cur.end > cur.start ? Math.max(0,h-cur.start)+m/60 : (h>=cur.start ? h-cur.start+m/60 : h+24-cur.start+m/60);
-    var pct = Math.min(100,Math.max(0,(elapsed/durH)*100));
-    var el; 
-    el=document.getElementById('iccSessName'); if(el) el.textContent=cur.name+' OPEN';
-    el=document.getElementById('iccSessLabel'); if(el) el.textContent=cur.name;
-    el=document.getElementById('iccSessTime'); if(el) el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' UTC';
-    el=document.getElementById('iccSessBar'); if(el) el.style.width=pct+'%';
+/* CLOCK */
+function iccTick(){
+  var now=new Date();
+  var t=[now.getUTCHours(),now.getUTCMinutes(),now.getUTCSeconds()].map(function(n){return String(n).padStart(2,'0');}).join(':');
+  var el=document.getElementById('iccClock');if(el)el.textContent=t+' UTC';
+}
+iccTick();setInterval(iccTick,1000);
+
+/* SESSION */
+function iccSess(){
+  var now=new Date(),h=now.getUTCHours(),m=now.getUTCMinutes();
+  var sess=[{n:'SYDNEY',s:22,e:7},{n:'TOKYO',s:0,e:9},{n:'LONDON',s:8,e:16},{n:'NEW YORK',s:13,e:22}];
+  var cur=sess[2];
+  for(var i=0;i<sess.length;i++){var x=sess[i];if(x.s<x.e?h>=x.s&&h<x.e:h>=x.s||h<x.e){cur=x;break;}}
+  var durH=cur.e>cur.s?cur.e-cur.s:24-cur.s+cur.e;
+  var el=cur.e>cur.s?Math.max(0,h-cur.s)+m/60:(h>=cur.s?h-cur.s+m/60:h+24-cur.s+m/60);
+  var pct=Math.min(100,Math.max(0,(el/durH)*100));
+  var sn=document.getElementById('iccSessName');if(sn)sn.textContent=cur.n+' OPEN';
+  var sl=document.getElementById('iccSessLabel');if(sl)sl.textContent=cur.n;
+  var st=document.getElementById('iccSessTime');if(st)st.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' UTC';
+  var sb=document.getElementById('iccSessBar');if(sb)sb.style.width=pct+'%';
+}
+iccSess();setInterval(iccSess,30000);
+
+/* XP SYNC */
+function syncXP(){
+  try{
+    var xp=JSON.parse(localStorage.getItem('icc_xp'))||0;
+    var streak=JSON.parse(localStorage.getItem('icc_streak'))||0;
+    var xpEl=document.getElementById('iccXP');if(xpEl)xpEl.textContent=xp;
+    var stEl=document.getElementById('iccStreak');if(stEl)stEl.textContent=streak+(streak>0?'\uD83D\uDD25':'');
+  }catch(e){}
+}
+setInterval(syncXP,2000);
+
+/* COORD FLICKER */
+setInterval(function(){
+  var lat=(30+Math.random()*55).toFixed(0);
+  var lon=(80+Math.random()*100).toFixed(0);
+  var g=String.fromCharCode(65+Math.floor(Math.random()*8))+String.fromCharCode(65+Math.floor(Math.random()*8));
+  var el=document.getElementById('iccCoords');
+  if(el)el.textContent=lat+'\u00b0N '+lon+'\u00b0W \u00b7 GRID '+String(Math.floor(Math.random()*20)).padStart(2,'0')+'-'+g;
+},4000);
+
+/* TIPS */
+var ICC_TIPS=['Trading is 10% strategy, 90% waiting','The best trade is often the one you did not take','BOS + retest = ICC gold. Wait for confirmation','Never risk more than you can lose with a smile','Monday opens are traps. Stand down.','Structure first. Entry second. Always.'];
+var iccTipI=0;
+setInterval(function(){iccTipI=(iccTipI+1)%ICC_TIPS.length;var el=document.getElementById('iccNavTip');if(el)el.textContent=ICC_TIPS[iccTipI];},8000);
+
+/* HOOK nav() so sidebar nav also updates radar */
+function hookNav(){
+  if(typeof nav==='function'&&!nav._iccHk){
+    var _orig=nav;
+    window.nav=function(i){_orig(i);ICC.setActive(i);};
+    window.nav._iccHk=true;
   }
-  iccSession(); setInterval(iccSession,30000);
+}
 
-  function syncXP() {
-    try {
-      var xp=JSON.parse(localStorage.getItem('icc_xp'))||0;
-      var streak=JSON.parse(localStorage.getItem('icc_streak'))||0;
-      var xpEl=document.getElementById('iccXP'); if(xpEl)xpEl.textContent=xp;
-      var stEl=document.getElementById('iccStreak'); if(stEl)stEl.textContent=streak+(streak>0?'🔥':'');
-    } catch(e){}
+window.ICC_RADAR=ICC;
+
+function init(){
+  hookNav();syncXP();ICC.updateBtns();
+  var att=0;
+  function tryBuild(){
+    var el=document.getElementById('iccRadar');
+    if(el&&el.offsetWidth>50)ICC.build();
+    else if(att++<30)setTimeout(tryBuild,150);
   }
-  setInterval(syncXP,2000);
+  tryBuild();
+}
 
-  setInterval(function() {
-    var lat=(30+Math.random()*55).toFixed(0);
-    var lon=(80+Math.random()*100).toFixed(0);
-    var g=String.fromCharCode(65+Math.floor(Math.random()*8))+String.fromCharCode(65+Math.floor(Math.random()*8));
-    var el=document.getElementById('iccCoords');
-    if(el) el.textContent=lat+'\u00b0N '+lon+'\u00b0W \u00b7 GRID '+String(Math.floor(Math.random()*20)).padStart(2,'0')+'-'+g;
-  },4000);
-
-  var ICC_TIPS=['Trading is 10% strategy, 90% waiting for the right moment','The best trade is often the one you did not take','BOS + retest = ICC gold. Wait for confirmation','Never risk more than you can lose with a smile','Monday opens are traps. Stand down.','Structure first. Entry second. Always.'];
-  var iccTipI=0;
-  setInterval(function(){ iccTipI=(iccTipI+1)%ICC_TIPS.length; var el=document.getElementById('iccNavTip'); if(el)el.textContent=ICC_TIPS[iccTipI]; },8000);
-
-  function hookNav() {
-    if (typeof nav==='function' && !nav._iccHk) {
-      var _orig = nav;
-      window.nav = function(i) { _orig(i); ICC_RADAR.setActive(i); };
-      window.nav._iccHk = true;
-    }
-  }
-
-  window.ICC_RADAR = ICC_RADAR;
-
-  function init() {
-    hookNav(); syncXP(); ICC_RADAR.updateNavBtns();
-    var attempts = 0;
-    function tryBuild() {
-      var el = document.getElementById('iccRadar');
-      if (el && el.offsetWidth > 50) { ICC_RADAR.build(); }
-      else if (attempts++ < 30) { setTimeout(tryBuild, 150); }
-    }
-    tryBuild();
-  }
-
-  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); }
-  else { init(); }
-  setTimeout(init, 3300);
-
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+setTimeout(init,3300);
 })();
 </script>
 </body>
